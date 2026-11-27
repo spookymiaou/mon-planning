@@ -1,24 +1,39 @@
 # Mon Planning
 
-Un planning de la semaine en pixel art pastel : vues Jour, Semaine et Mois, une couleur par catégorie (taf, cours, sport…), des créneaux qui reviennent chaque semaine et un résumé des heures.
+Planning de la semaine en pixel art pastel : vues Jour, Semaine et Mois, une couleur par catégorie (taf, cours, sport…), créneaux qui reviennent chaque semaine et résumé des heures. Version jour violet clair et version nuit violet foncé, qui suivent le réglage du téléphone.
 
 ## Fichiers
 
-- `index.html` : toute l'appli (HTML, CSS et JavaScript)
-- `manifest.json` : pour l'installer comme une appli sur le téléphone
-- `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` : l'icône pixel
+```
+mon-planning/
+├── index.html        la page
+├── style.css         les couleurs, la police, la mise en page
+├── script.js         le fonctionnement (créneaux, vues, sauvegarde)
+├── manifest.json     pour l'installer comme une appli
+├── sw.js             pour qu'elle marche hors ligne
+├── icons/            l'icône pixel en 3 tailles
+└── README.md
+```
 
 ## Mettre en ligne avec GitHub Pages
 
-1. Crée un dépôt et dépose tous les fichiers à la racine.
-2. Va dans Settings → Pages, choisis la branche `main` et le dossier `/ (root)`, puis enregistre.
-3. Le site est en ligne à l'adresse `https://ton-pseudo.github.io/nom-du-depot/`.
+1. Crée un dépôt et dépose tout le contenu du dossier à la racine (avec le dossier `icons`).
+2. Settings → Pages → branche `main`, dossier `/ (root)` → Save.
+3. Le site est en ligne à `https://ton-pseudo.github.io/nom-du-depot/`.
 
 ## L'installer sur le téléphone
 
-- iPhone : ouvre le site dans Safari → bouton Partager → « Sur l'écran d'accueil ».
-- Android : ouvre le site dans Chrome → menu ⋮ → « Ajouter à l'écran d'accueil ».
+- iPhone : Safari → Partager → « Sur l'écran d'accueil ».
+- Android : Chrome → menu ⋮ → « Ajouter à l'écran d'accueil » ou « Installer l'application ».
 
-## Sauvegarde
+## Mettre à jour
 
-Les créneaux sont enregistrés dans le navigateur de l'appareil. Ils restent tant que tu ne vides pas les données du navigateur, mais ils ne passent pas d'un appareil à l'autre.
+Remplace les fichiers modifiés sur GitHub, puis change le numéro dans `sw.js` (`mon-planning-v1` → `mon-planning-v2`). Les créneaux déjà enregistrés ne sont pas effacés.
+
+## Sauvegarde et changement de téléphone
+
+Les créneaux sont enregistrés dans le navigateur du téléphone. Installe l'appli sur l'écran d'accueil pour qu'ils ne soient pas effacés.
+
+Pour les retrouver sur un autre téléphone, onglet Couleurs → Sauvegarde :
+- « Sauvegarder dans un fichier » ou « Copier mon code de sauvegarde » sur l'ancien téléphone (garde le fichier dans iCloud Drive ou le code dans tes notes) ;
+- « Restaurer depuis un fichier » ou « Restaurer avec un code » sur le nouveau.

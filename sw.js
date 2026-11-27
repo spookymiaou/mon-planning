@@ -1,8 +1,8 @@
 // Mon Planning — service worker : appli installable et utilisable hors ligne.
 // Change le numéro de version à chaque mise à jour pour forcer le rafraîchissement.
-const CACHE = 'mon-planning-v1';
+const CACHE = 'mon-planning-v2';
 const FILES = ['./', 'index.html', 'style.css', 'script.js', 'manifest.json',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+  'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));

@@ -11,13 +11,15 @@ mon-planning/
 ├── script.js         le fonctionnement (créneaux, vues, sauvegarde)
 ├── manifest.json     pour l'installer comme une appli
 ├── sw.js             pour qu'elle marche hors ligne
-├── icons/            l'icône pixel en 3 tailles
+├── apple-touch-icon.png   icône iPhone
+├── icon-192.png      icône Android
+├── icon-512.png      icône grande taille
 └── README.md
 ```
 
 ## Mettre en ligne avec GitHub Pages
 
-1. Crée un dépôt et dépose tout le contenu du dossier à la racine (avec le dossier `icons`).
+1. Crée un dépôt et dépose tout le contenu du dossier à la racine.
 2. Settings → Pages → branche `main`, dossier `/ (root)` → Save.
 3. Le site est en ligne à `https://ton-pseudo.github.io/nom-du-depot/`.
 

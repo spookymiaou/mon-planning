@@ -39,3 +39,7 @@ Les créneaux sont enregistrés dans le navigateur du téléphone. Installe l'ap
 Pour les retrouver sur un autre téléphone, onglet Couleurs → Sauvegarde :
 - « Sauvegarder dans un fichier » ou « Copier mon code de sauvegarde » sur l'ancien téléphone (garde le fichier dans iCloud Drive ou le code dans tes notes) ;
 - « Restaurer depuis un fichier » ou « Restaurer avec un code » sur le nouveau.
+
+## Statistiques de visites
+
+Le site est relié au compte GoatCounter `spookymiaou`. Les visites s'affichent sur https://spookymiaou.goatcounter.com, sous la page `/mon-planning/` (le nom de ton dépôt), à côté de celles d'AquaCool.

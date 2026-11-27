@@ -41,6 +41,7 @@ async function push(){
 function setSync(ok,t){const s=$('#sync');s.className='sync'+(ok?' ok':'');s.lastElementChild.textContent=t}
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1400)}
 
+const tt=e=>e.t||cat(e.c).n;
 const cat=id=>S.cats.find(c=>c.id===id)||S.cats[0]||{id:'?',n:'Sans catégorie',c:'#e8d3c0'};
 function on(d){
   const k=key(d),w=wd(d);
@@ -83,7 +84,7 @@ function dayView(){
   const [h0,h1]=range([V.day]),PH=60,list=lanes(on(V.day));
   let h='';for(let x=h0;x<=h1;x++)h+=`<button class="hr" style="height:${x<h1?PH:0}px" data-h="${x}" aria-label="Ajouter à ${x}h"><em>${pad(x%24)}:00</em></button>`;
   const ev=list.map(e=>{const c=cat(e.c),top=(mins(e.s)/60-h0)*PH,ht=Math.max(26,(mins(e.e)-mins(e.s))/60*PH-4),w=`(100% - 50px)/${e._n}`;
-    return `<button class="ev" data-id="${esc(e.id)}" style="background:${esc(c.c)};top:${top+2}px;height:${ht}px;left:calc(50px + ${w}*${e._l});width:calc(${w} - 6px)"><strong>${esc(e.t)}</strong><time>${esc(e.s)} – ${esc(e.e)}</time>${ht>58&&e.n?`<div style="font-size:12px;opacity:.75;margin-top:2px">${esc(e.n)}</div>`:''}${e.days?repIcon:''}</button>`}).join('');
+    return `<button class="ev" data-id="${esc(e.id)}" style="background:${esc(c.c)};top:${top+2}px;height:${ht}px;left:calc(50px + ${w}*${e._l});width:calc(${w} - 6px)"><strong>${esc(tt(e))}</strong><time>${esc(e.s)} – ${esc(e.e)}</time>${ht>58&&e.n?`<div style="font-size:12px;opacity:.75;margin-top:2px">${esc(e.n)}</div>`:''}${e.days?repIcon:''}</button>`}).join('');
   let now='';const n=new Date();if(key(n)===key(V.day)){const m=n.getHours()*60+n.getMinutes();if(m>=h0*60&&m<=h1*60)now=`<div class="now" style="top:${(m/60-h0)*PH}px"></div>`}
   const total=list.reduce((a,e)=>a+mins(e.e)-mins(e.s),0);
   return banner()+''+`<div class="tl">${h}${ev}${now}</div>`+sumBlock('Résumé du jour',[V.day]);
@@ -95,10 +96,10 @@ function weekView(){
   const cols=days.map(d=>{const L=lanes(on(d));
     let g='';for(let x=h0;x<h1;x++)g+=`<div style="position:absolute;left:0;right:0;top:${(x-h0)*PH}px;border-top:2px dashed var(--grid)"></div>`;
     return `<div class="col${key(d)===tk?' t':''}" data-k="${key(d)}" style="height:${(h1-h0)*PH}px">${g}${L.map(e=>{const c=cat(e.c),top=(mins(e.s)/60-h0)*PH,ht=Math.max(20,(mins(e.e)-mins(e.s))/60*PH-3);
-      return `<button class="ev" data-id="${esc(e.id)}" style="background:${esc(c.c)};top:${top+2}px;height:${ht}px;left:calc(2px + (100% - 4px)/${e._n}*${e._l});right:auto;width:calc((100% - 4px)/${e._n} - 2px)"><strong>${esc(e.t)}</strong><time>${esc(e.s)}${ht>=30||wide?'–'+esc(e.e):''}</time></button>`}).join('')}</div>`}).join('');
+      return `<button class="ev" data-id="${esc(e.id)}" style="background:${esc(c.c)};top:${top+2}px;height:${ht}px;left:calc(2px + (100% - 4px)/${e._n}*${e._l});right:auto;width:calc((100% - 4px)/${e._n} - 2px)"><strong>${esc(tt(e))}</strong><time>${esc(e.s)}${ht>=30||wide?'–'+esc(e.e):''}</time></button>`}).join('')}</div>`}).join('');
   const leg=`<div class="chips" style="margin:18px 3px 0">${S.cats.map(c=>`<span class="chip" style="min-height:32px;font-size:13px"><i class="sw" style="background:${esc(c.c)}"></i>${esc(c.n)}</span>`).join('')}</div>`;
   const tot=days.reduce((a,d)=>a+on(d).reduce((x,e)=>x+mins(e.e)-mins(e.s),0),0);
-  const recap=`<h2 style="margin-top:26px">Tous les horaires · ${fmtH(tot)}</h2><div class="recap">${days.map((d,i)=>{const L=on(d);return `<div class="rd px"><h4 class="${key(d)===tk?'t':''}">${esc(d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'}))}</h4>${L.length?L.map(e=>`<button class="rl" data-id="${esc(e.id)}"><i class="sw" style="background:${esc(cat(e.c).c)}"></i><span><b>${esc(e.s)}–${esc(e.e)}</b><br>${esc(e.t)}</span></button>`).join(''):'<div class="mute" style="font-size:14px">Libre</div>'}</div>`}).join('')}</div>`;
+  const recap=`<h2 style="margin-top:26px">Tous les horaires · ${fmtH(tot)}</h2><div class="recap">${days.map((d,i)=>{const L=on(d);return `<div class="rd px"><h4 class="${key(d)===tk?'t':''}">${esc(d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'}))}</h4>${L.length?L.map(e=>`<button class="rl" data-id="${esc(e.id)}"><i class="sw" style="background:${esc(cat(e.c).c)}"></i><span><b>${esc(e.s)}–${esc(e.e)}</b><br>${esc(tt(e))}</span></button>`).join(''):'<div class="mute" style="font-size:14px">Libre</div>'}</div>`}).join('')}</div>`;
   return banner()+`<div class="wk">${hd}<div class="wkb">${hl}${cols}</div></div>${leg}${recap}${sumBlock('Résumé de la semaine',days)}`;
 }
 function monthView(){
@@ -108,7 +109,7 @@ function monthView(){
   const cells=[...Array(n)].map((_,i)=>{const d=addD(start,i),k=key(d),L=on(d),inM=d.getMonth()===m;
     if(inM)L.forEach(e=>{const x=mins(e.e)-mins(e.s);tot[e.c]=(tot[e.c]||0)+x;all+=x});
     const max=wide?4:3,more=L.length-max;
-    return `<button class="mc${inM?'':' out'}${k===tk?' t':''}" data-k="${k}" aria-label="${esc(d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}, ${L.length} créneau(x)"><b>${d.getDate()}</b>${L.slice(0,max).map(e=>{const c=esc(cat(e.c).c);return `<i class="mb" style="background:${c}"></i><span class="mt" style="background:${c}">${esc(e.s)} ${esc(e.t)}</span>`}).join('')}${more>0?`<span class="mm">+${more}</span>`:''}</button>`}).join('');
+    return `<button class="mc${inM?'':' out'}${k===tk?' t':''}" data-k="${k}" aria-label="${esc(d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}, ${L.length} créneau(x)"><b>${d.getDate()}</b>${L.slice(0,max).map(e=>{const c=esc(cat(e.c).c);return `<i class="mb" style="background:${c}"></i><span class="mt" style="background:${c}">${esc(e.s)} ${esc(tt(e))}</span>`}).join('')}${more>0?`<span class="mm">+${more}</span>`:''}</button>`}).join('');
   const sum=S.cats.filter(c=>tot[c.id]).map(c=>`<div class="row"><i class="sw" style="background:${esc(c.c)}"></i><span style="flex:1">${esc(c.n)}</span><span class="num">${fmtH(tot[c.id])}</span></div>`).join('');
   return banner()+`<div class="mh">${(wide?DL:DN).map(x=>`<span>${x}</span>`).join('')}</div><div class="mg">${cells}</div>
   ${sumBlock('Résumé du mois',[...Array(last.getDate())].map((_,i)=>new Date(y,m,i+1)))}`;
@@ -143,7 +144,7 @@ function catsView(){
 function tafView(){
   const taf=S.cats.find(c=>/taf|boulot|travail/i.test(c.n))||S.cats[0];
   const rec=S.events.filter(e=>e.c===taf?.id&&e.days);
-  return `<h2>Mes horaires de taf</h2><div class="card px">${rec.length?rec.map(e=>`<button class="catrow" data-id="${esc(e.id)}"><i class="sw" style="background:${esc(cat(e.c).c)}"></i><span>${esc(e.t)}<br><small class="mute">${e.days.slice().sort().map(i=>DL[i]).join(' ')}</small></span><b style="white-space:nowrap">${esc(e.s)}–${esc(e.e)}</b></button>`).join(''):''}</div>
+  return `<h2>Mes horaires de taf</h2><div class="card px">${rec.length?rec.map(e=>`<button class="catrow" data-id="${esc(e.id)}"><i class="sw" style="background:${esc(cat(e.c).c)}"></i><span>${esc(tt(e))}<br><small class="mute">${e.days.slice().sort().map(i=>DL[i]).join(' ')}</small></span><b style="white-space:nowrap">${esc(e.s)}–${esc(e.e)}</b></button>`).join(''):''}</div>
   <button class="chip" id="newtaf" style="margin:0 3px;font-weight:600">+ Ajouter des horaires</button>
   <div class="card px" style="margin-top:22px"><div class="big">${fmtH(weekTotals()[taf?.id]||0)}</div><div class="mute">de ${esc(taf?.n||'taf')} cette semaine</div></div>`;
 }
@@ -218,7 +219,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 
 /* ---------- feuilles ---------- */
 let F=null;
-function openSheet(html){$('#sheet').innerHTML='<div class="grab"></div>'+html;$('#ov').classList.add('on');setTimeout(()=>$('#sheet').querySelector('input')?.focus({preventScroll:true}),60)}
+function openSheet(html){$('#sheet').innerHTML='<div class="grab"></div>'+html;$('#ov').classList.add('on');if(F===null)setTimeout(()=>$('#sheet').querySelector('input')?.focus({preventScroll:true}),60)}
 function close(){$('#ov').classList.remove('on');F=null}
 function evForm(e){
   F=e?JSON.parse(JSON.stringify(e)):{id:null,t:'',c:S.cats[0]?.id,s:'09:00',e:'10:00',date:key(V.day),n:''};
@@ -257,7 +258,6 @@ $('#sheet').addEventListener('click',ev=>{
   if(a==='rs-ok'&&PENDING){S.cats=PENDING.cats;S.events=PENDING.events;S.sample=false;PENDING=null;close();save('Planning restauré');render();return}
   if(a==='rep'){grab();if(F.days){F.date=F.date||key(V.day);delete F.days;delete F.from}else{F.days=[wd(parse(F.date||key(V.day)))];F.from=key(mon(parse(F.date||key(V.day))))}drawEv()}
   if(a==='ok'){grab();
-    if(!F.t){$('#ft').focus();toast('Donne un titre');return}
     if(mins(F.e)<=mins(F.s)){toast('La fin doit être après le début');return}
     if(F.days&&!F.days.length){toast('Choisis au moins un jour');return}
     if(F.days){delete F.date;F.from=F.from||key(V.wk)}
@@ -286,7 +286,7 @@ $('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;V.mode=b.d
 $('#strip').onclick=e=>{const b=e.target.closest('.d');if(!b)return;V.day=parse(b.dataset.k);V.mode='day';render()};
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;V.tab=b.dataset.t;render();scrollTo(0,0)};
 $('#add').onclick=()=>{if(V.tab==='cats')catForm();else if(V.tab==='taf')newTaf();else evForm()};
-function newTaf(){const taf=S.cats.find(c=>/taf|boulot|travail/i.test(c.n))||S.cats[0];evForm();F.t='Boulot';F.c=taf.id;F.days=[0,1,2,3,4];F.from=key(V.wk);delete F.date;drawEv()}
+function newTaf(){const taf=S.cats.find(c=>/taf|boulot|travail/i.test(c.n))||S.cats[0];evForm();F.c=taf.id;F.days=[0,1,2,3,4];F.from=key(V.wk);delete F.date;drawEv()}
 $('#main').addEventListener('click',e=>{
   const b=e.target.closest('button,.col');if(!b)return;
   if(b.id==='clr'){S.events=[];S.sample=false;save('Planning vidé');render();return}

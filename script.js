@@ -14,18 +14,12 @@ const fmtH=m=>{const h=Math.floor(m/60),r=Math.round(m%60);return r?h+'h'+pad(r)
 const uid=()=>Math.random().toString(36).slice(2,9);
 
 function sample(){
-  const m=key(mon(new Date())),w=mon(new Date());
-  return {sample:true,cats:[{id:'taf',n:'Taf',c:'#ffd2a8'},{id:'cours',n:'Cours',c:'#a8d8ff'},{id:'sport',n:'Sport',c:'#b5f0d3'},{id:'perso',n:'Perso',c:'#d4c2ff'},{id:'sortie',n:'Sorties',c:'#ffb3cf'}],
-  events:[
-   {id:uid(),t:'Boulot',c:'taf',s:'09:00',e:'17:00',days:[0,1,3,4],from:m,n:'Saint-Orens'},
-   {id:uid(),t:'Cours de code',c:'cours',s:'10:00',e:'12:00',days:[2],from:m,n:'HTML / CSS'},
-   {id:uid(),t:'Yoga',c:'sport',s:'18:30',e:'19:30',days:[1],from:m},
-   {id:uid(),t:'Ménage + lessive',c:'perso',s:'14:00',e:'16:00',date:key(addD(w,6))},
-   {id:uid(),t:'Resto entre amis',c:'sortie',s:'20:00',e:'23:00',date:key(addD(w,5))}]};
+  return {cats:[{id:'taf',n:'Taf',c:'#ffd2a8'},{id:'cours',n:'Cours',c:'#a8d8ff'},{id:'sport',n:'Sport',c:'#b5f0d3'},{id:'perso',n:'Perso',c:'#d4c2ff'},{id:'sortie',n:'Sorties',c:'#ffb3cf'}],events:[]};
 }
 let S=null,ref=null,cloud=false;
 try{const r=localStorage.getItem('pxplan');if(r)S=JSON.parse(r)}catch(e){}
 if(!S||!Array.isArray(S.cats))S=sample();
+if(S.sample){S.events=[];delete S.sample}
 let V={wk:mon(new Date()),day:new Date(),mode:'week',tab:'plan'};
 try{const m=localStorage.getItem('pxplan-mode2');if(['week','day','month'].includes(m))V.mode=m}catch(e){}
 
@@ -83,7 +77,7 @@ function head(){
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===V.mode));
   const plan=V.tab==='plan';$('#strip').style.display=plan&&V.mode!=='month'?'':'none';$('#seg').style.display=plan?'':'none';
 }
-function banner(){return S.sample?`<div class="banner px"><p>Exemple</p><button id="clr">Effacer</button></div>`:''}
+function banner(){return false?`<div class="banner px"><p>Exemple</p><button id="clr">Effacer</button></div>`:''}
 
 function dayView(){
   const [h0,h1]=range([V.day]),PH=60,list=lanes(on(V.day));
